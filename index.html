@@ -40,6 +40,42 @@ section{margin-bottom:40px}
 .about p{margin:0}
 code{background:#0a1a33;padding:2px 7px;border-radius:5px;font-size:.9em;color:var(--sky)}
 footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px;font-weight:300}
+.chat-launcher{position:fixed;z-index:20;right:22px;bottom:22px;display:flex;align-items:center;gap:10px;padding:12px 17px 12px 13px;border:1px solid var(--sky);border-radius:999px;background:var(--sky);color:#06203a;box-shadow:0 8px 26px #0006;cursor:pointer;font-weight:700}
+.chat-launcher:hover{background:#a5e2ff}
+.chat-launcher-icon{display:grid;width:27px;height:27px;place-items:center;border-radius:50%;background:#06203a;color:var(--sky);font-size:17px}
+.chat-launcher-label{font-size:.9rem}
+.chat-panel{position:fixed;z-index:21;right:22px;bottom:84px;width:min(370px,calc(100vw - 28px));height:min(520px,calc(100dvh - 105px));display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 18px 60px #0009;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease}
+.chat-panel.is-open{opacity:1;pointer-events:auto;transform:translateY(0)}
+.chat-header{display:flex;align-items:center;gap:11px;padding:14px 16px;background:linear-gradient(135deg,#0b1d3a,#12325f);border-bottom:1px solid var(--line)}
+.chat-avatar,.message-avatar{display:grid;flex:0 0 auto;place-items:center;border-radius:50%;background:var(--sky);color:#06203a;font-weight:700}
+.chat-avatar{width:38px;height:38px}
+.chat-title{flex:1}
+.chat-title strong,.chat-title small{display:block}
+.chat-title strong{color:#fff;font-size:.95rem}
+.chat-title small{margin-top:3px;color:#bfdbf1;font-size:.75rem}
+.chat-close{width:32px;height:32px;border:0;border-radius:6px;background:transparent;color:#fff;cursor:pointer;font-size:1.5rem}
+.chat-close:hover{background:#ffffff1a}
+.chat-messages{flex:1;display:flex;flex-direction:column;gap:12px;overflow-y:auto;padding:16px 13px;scroll-behavior:smooth}
+.chat-message{display:flex;align-items:flex-end;gap:8px}
+.message-avatar{width:25px;height:25px;font-size:.75rem}
+.message-bubble{max-width:86%;padding:10px 12px;border:1px solid #25507f;border-radius:12px 12px 12px 3px;background:#0f2344;color:var(--text);font-size:.88rem;line-height:1.5;overflow-wrap:anywhere}
+.message-bubble p{margin:0}
+.message-bubble p+p{margin-top:7px}
+.user-message{justify-content:flex-end}
+.user-message .message-bubble{border-color:#2764c3;border-radius:12px 12px 3px 12px;background:#153b78}
+.chat-shortcuts{display:flex;flex-wrap:wrap;gap:7px;padding:0 12px 11px 45px}
+.chat-shortcuts button{padding:7px 10px;border:1px solid #4d94c3;border-radius:999px;background:transparent;color:#bce6ff;cursor:pointer;font-size:.76rem}
+.chat-shortcuts button:hover{background:#142c52}
+.chat-contact{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 12px 10px;padding:9px;border:1px solid #5b8def;border-radius:7px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:.84rem;font-weight:600}
+.chat-contact:hover{background:#2860f2}
+.chat-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;height:42px;padding:0 12px;border:1px solid #25507f;border-radius:7px;outline:none;background:#0a1a33;color:var(--text);font:inherit;font-size:.87rem}
+.chat-form input:focus{border-color:var(--sky)}
+.chat-form input::placeholder{color:#9fc1e4}
+.chat-form button{width:42px;height:42px;border:0;border-radius:7px;background:var(--sky);color:#06203a;cursor:pointer;font-size:1.2rem;font-weight:700}
+.chat-note{padding:0 12px 9px;color:var(--muted);text-align:center;font-size:.68rem}
+@media(max-width:480px){.chat-launcher{right:14px;bottom:14px}.chat-panel{right:14px;bottom:75px;height:min(520px,calc(100dvh - 90px))}}
+@media(prefers-reduced-motion:reduce){.chat-panel{transition:none}}
 </style>
 </head>
 <body>
@@ -95,5 +131,134 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px;font-we
 </main>
 
 <footer>Jackson Júnior Cunha de Souza • Ibiraçu - ES • WhatsApp: (27) 97400-8130</footer>
+
+<button class="chat-launcher" id="chat-launcher" type="button" aria-label="Abrir assistente virtual" aria-expanded="false">
+  <span class="chat-launcher-icon" aria-hidden="true">✦</span>
+  <span class="chat-launcher-label">Fale com a Jack</span>
+</button>
+
+<section class="chat-panel" id="chat-panel" aria-label="Assistente virtual da Jack Tecnologia" aria-hidden="true">
+  <div class="chat-header">
+    <span class="chat-avatar" aria-hidden="true">J</span>
+    <div class="chat-title"><strong>Assistente Jack</strong><small>Jack Tecnologia · Ibiraçu - ES</small></div>
+    <button class="chat-close" id="chat-close" type="button" aria-label="Fechar assistente">×</button>
+  </div>
+  <div class="chat-messages" id="chat-messages" aria-live="polite" aria-relevant="additions">
+    <div class="chat-message assistant-message">
+      <span class="message-avatar" aria-hidden="true">J</span>
+      <div class="message-bubble"><p>Olá! 👋 Sou o assistente da Jack Tecnologia.</p><p>Posso explicar nossos serviços e valores ou ajudar você a falar com o Jackson. Como posso ajudar?</p></div>
+    </div>
+  </div>
+  <div class="chat-shortcuts" id="chat-shortcuts">
+    <button type="button" data-message="Quais serviços vocês oferecem?">Serviços</button>
+    <button type="button" data-message="Quais são os valores?">Valores</button>
+    <button type="button" data-message="Quero falar com o Jackson">Falar com o Jackson</button>
+  </div>
+  <a class="chat-contact" href="https://wa.me/5527974008130?text=Ol%C3%A1%2C%20vim%20pelo%20portf%C3%B3lio%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener noreferrer">Continuar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+  <form class="chat-form" id="chat-form">
+    <label for="chat-input" class="sr-only">Escreva sua mensagem</label>
+    <input id="chat-input" name="message" type="text" placeholder="Escreva sua mensagem..." autocomplete="off" maxlength="500" required>
+    <button type="submit" aria-label="Enviar mensagem">↑</button>
+  </form>
+  <div class="chat-note">Assistente virtual · Respostas automáticas</div>
+</section>
+
+<script>
+(() => {
+  const launcher = document.querySelector("#chat-launcher");
+  const panel = document.querySelector("#chat-panel");
+  const closeButton = document.querySelector("#chat-close");
+  const form = document.querySelector("#chat-form");
+  const input = document.querySelector("#chat-input");
+  const messages = document.querySelector("#chat-messages");
+  const shortcuts = document.querySelector("#chat-shortcuts");
+
+  function setOpen(open) {
+    panel.classList.toggle("is-open", open);
+    panel.setAttribute("aria-hidden", String(!open));
+    launcher.setAttribute("aria-expanded", String(open));
+    if (open) input.focus();
+  }
+
+  function addMessage(text, sender) {
+    const row = document.createElement("div");
+    row.className = `chat-message ${sender}-message`;
+    if (sender === "assistant") {
+      const avatar = document.createElement("span");
+      avatar.className = "message-avatar";
+      avatar.setAttribute("aria-hidden", "true");
+      avatar.textContent = "J";
+      row.append(avatar);
+    }
+    const bubble = document.createElement("div");
+    bubble.className = "message-bubble";
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    bubble.append(paragraph);
+    row.append(bubble);
+    messages.append(row);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function getAnswer(message) {
+    const text = message.toLocaleLowerCase("pt-BR");
+    if (/valor|pre[cç]o|custa|or[cç]amento/.test(text)) {
+      return "Os valores atuais são: otimização de Android por R$ 20, suporte a aplicativos e redes sociais por R$ 25, e consultoria básica de tecnologia por R$ 30. Para confirmar o serviço ideal, fale diretamente com o Jackson pelo WhatsApp.";
+    }
+    if (/android|celular|lent|mem[oó]ria|otimiza/.test(text)) {
+      return "A configuração e otimização de Android custa R$ 20 e inclui limpeza de memória, atualizações e ajustes para mais velocidade. Para combinar o atendimento, chame o Jackson no WhatsApp.";
+    }
+    if (/aplicativo|aplicativos|rede social|instagram|facebook|conta|senha/.test(text)) {
+      return "O suporte a aplicativos e redes sociais custa R$ 25 e inclui instalação, configurações e orientação para recuperação de contas. Para ajuda com sua situação específica, fale com o Jackson pelo WhatsApp.";
+    }
+    if (/consult|d[uú]vida|seguran[cç]a digital|ajuda/.test(text)) {
+      return "A consultoria básica custa R$ 30 e ajuda com dúvidas gerais, segurança digital e tecnologia no dia a dia. Você pode explicar sua dúvida diretamente pelo WhatsApp.";
+    }
+    if (/servi[cç]o|faz|ofere|jack tecnologia/.test(text)) {
+      return "A JACK TECNOLOGIA oferece: configuração e otimização de Android (R$ 20), suporte a aplicativos e redes sociais (R$ 25) e consultoria básica de tecnologia (R$ 30). O atendimento é em Ibiraçu - ES.";
+    }
+    if (/projeto|mundo do jack|portal|rádio|radio|tv|youtube/.test(text)) {
+      return "O portfólio também apresenta o Mundo do Jack, um portal com rádios, canais de TV ao vivo, YouTube, signos e cidades. Você pode conhecer os links na seção Projetos em Destaque.";
+    }
+    if (/local|onde|ibira[cç]u|atendimento/.test(text)) {
+      return "A JACK TECNOLOGIA atende em Ibiraçu - ES. Para confirmar disponibilidade e combinar os detalhes do atendimento, chame o Jackson pelo WhatsApp (27) 97400-8130.";
+    }
+    if (/whatsapp|contato|falar|jackson/.test(text)) {
+      return "Você pode falar diretamente com o Jackson pelo WhatsApp: (27) 97400-8130. Use o botão “Continuar pelo WhatsApp” aqui no assistente.";
+    }
+    if (/ol[áa]|oi\b|bom dia|boa tarde|boa noite/.test(text)) {
+      return "Olá! Posso informar os serviços e valores da Jack Tecnologia, falar sobre o Mundo do Jack ou encaminhar você para o WhatsApp. O que gostaria de saber?";
+    }
+    return "Posso ajudar com serviços, valores, atendimento em Ibiraçu ou informações sobre o Mundo do Jack. Se preferir, fale diretamente com o Jackson pelo WhatsApp (27) 97400-8130.";
+  }
+
+  function send(text) {
+    const message = text.trim();
+    if (!message) return;
+    addMessage(message, "user");
+    shortcuts.hidden = true;
+    window.setTimeout(() => addMessage(getAnswer(message), "assistant"), 250);
+  }
+
+  launcher.addEventListener("click", () => setOpen(!panel.classList.contains("is-open")));
+  closeButton.addEventListener("click", () => setOpen(false));
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    send(input.value);
+    input.value = "";
+    input.focus();
+  });
+  shortcuts.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-message]");
+    if (button) send(button.dataset.message);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && panel.classList.contains("is-open")) {
+      setOpen(false);
+      launcher.focus();
+    }
+  });
+})();
+</script>
 </body>
 </html>
