@@ -39,6 +39,20 @@ section{margin-bottom:40px}
 .about{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
 .about p{margin:0}
 code{background:#0a1a33;padding:2px 7px;border-radius:5px;font-size:.9em;color:var(--sky)}
+.planilha-card{max-width:720px;margin:24px auto;padding:22px;border-radius:16px;
+  background:#EAF4FD;border:2px solid #C9A227;font-family:Arial,sans-serif;color:#0B2A5B;
+  box-shadow:0 4px 14px rgba(11,42,91,.15)}
+.planilha-card h3{margin:0 0 8px;font-size:1.4rem;color:#0B2A5B}
+.planilha-card h3::after{content:"";display:block;width:60px;height:3px;background:#C9A227;margin-top:8px;border-radius:2px}
+.planilha-card p{line-height:1.5;margin:10px 0}
+.planilha-card ol{padding-left:22px;line-height:1.6}
+.planilha-card li{margin-bottom:8px}
+.planilha-card .pedido{display:block;margin-top:4px;padding:8px 10px;background:#fff;
+  border-left:4px solid #5DADE2;border-radius:6px;font-size:.95rem}
+.planilha-card .aviso{font-size:.85rem;color:#44597d}
+.planilha-card .baixar{display:inline-block;margin-top:10px;padding:12px 20px;background:#0B2A5B;
+  color:#C9A227;font-weight:bold;text-decoration:none;border-radius:10px;border:2px solid #C9A227}
+.planilha-card .baixar:hover{background:#C9A227;color:#0B2A5B}
 footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px;font-weight:300}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .chat-launcher{position:fixed;z-index:20;right:22px;bottom:22px;display:flex;align-items:center;gap:10px;padding:12px 17px 12px 13px;border:1px solid var(--sky);border-radius:999px;background:var(--sky);color:#06203a;box-shadow:0 8px 26px #0006;cursor:pointer;font-weight:700}
@@ -121,6 +135,29 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px;font-we
         </div>
       </article>
     </div>
+  </section>
+
+  <section aria-label="Planilha da Família com IA">
+    <article class="planilha-card">
+      <h3>📊 Planilha da Família com IA</h3>
+      <p>Aprenda a controlar quanto sua família ganha e gasta, em cada fase da vida e em várias moedas. Sem saber fórmulas: você só pede para a IA.</p>
+      <ol>
+        <li>Abra uma planilha em branco no Excel ou Google Planilhas.</li>
+        <li>Peça a base:
+          <span class="pedido">"Crie uma planilha de orçamento familiar com abas Renda, Gastos Fixos, Gastos Variáveis e Resumo."</span></li>
+        <li>Escolha sua fase (jovem, casal, filhos pequenos, adolescentes ou aposentado):
+          <span class="pedido">"Preencha com exemplos de uma família com filhos pequenos no Brasil, renda de R$ ____."</span></li>
+        <li>Veja se sobra ou falta:
+          <span class="pedido">"No Resumo, mostre a sobra do mês e pinte de vermelho se for negativa."</span></li>
+        <li>Troque de país e moeda:
+          <span class="pedido">"Converta para dólar, euro, libra e iene, com a cotação em uma célula que eu possa mudar."</span></li>
+        <li>Troque os exemplos pelos seus gastos reais e atualize todo mês.</li>
+      </ol>
+      <p class="aviso">Valores de exemplo educativos, não são dados oficiais. Atualize as cotações antes de usar.</p>
+      <a class="baixar" href="Planilha_da_Familia.xlsx" download>⬇️ Baixar planilha modelo</a>
+      <p class="aviso">Precisa de ajuda? Jack Tecnologia no
+        <a href="https://wa.me/5527974008130" style="color:#0B2A5B;font-weight:bold">WhatsApp</a>.</p>
+    </article>
   </section>
 
   <section>
