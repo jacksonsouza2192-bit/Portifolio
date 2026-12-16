@@ -53,6 +53,20 @@ code{background:#0a1a33;padding:2px 7px;border-radius:5px;font-size:.9em;color:v
 .planilha-card .baixar{display:inline-block;margin-top:10px;padding:12px 20px;background:#0B2A5B;
   color:#C9A227;font-weight:bold;text-decoration:none;border-radius:10px;border:2px solid #C9A227}
 .planilha-card .baixar:hover{background:#C9A227;color:#0B2A5B}
+.simulador{margin:18px 0;padding:18px;border-radius:12px;background:#fff;color:#0B2A5B}
+.simulador-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.simulador label{display:grid;gap:6px;font-size:.88rem;font-weight:bold}
+.simulador select,.simulador input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #A9BDD1;border-radius:8px;background:#F7FAFD;color:#0B2A5B;font:inherit}
+.resultado-grid{display:grid;grid-template-columns:minmax(220px,1fr) minmax(180px,.7fr);gap:16px;margin-top:16px;align-items:center}
+.chart-wrap{height:220px;background:#F7FAFD;border:1px solid #D5E1ED;border-radius:10px;padding:8px}
+.chart-wrap canvas{width:100%!important;height:100%!important}
+.aviso-saldo{margin:0!important;padding:14px;border-radius:10px;background:#FFF4D6;border-left:5px solid #C9A227;font-weight:bold;text-align:center}
+.aviso-saldo.sobra{background:#E8F6EF;border-left-color:#2E8B57;color:#185C3A}
+.aviso-saldo.falta{background:#FDE9E7;border-left-color:#C43D31;color:#8A281F}
+.totais{display:grid;gap:8px;margin-top:10px;font-size:.92rem}
+.totais div{display:flex;justify-content:space-between;gap:10px;padding-bottom:6px;border-bottom:1px solid #D5E1ED}
+.totais strong{white-space:nowrap}
+@media(max-width:600px){.simulador-grid,.resultado-grid{grid-template-columns:1fr}.chart-wrap{height:200px}}
 footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px;font-weight:300}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .chat-launcher{position:fixed;z-index:20;right:22px;bottom:22px;display:flex;align-items:center;gap:10px;padding:12px 17px 12px 13px;border:1px solid var(--sky);border-radius:999px;background:var(--sky);color:#06203a;box-shadow:0 8px 26px #0006;cursor:pointer;font-weight:700}
@@ -141,6 +155,48 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px;font-we
     <article class="planilha-card">
       <h3>📊 Planilha da Família com IA</h3>
       <p>Aprenda a controlar quanto sua família ganha e gasta, em cada fase da vida e em várias moedas. Sem saber fórmulas: você só pede para a IA.</p>
+      <div class="simulador" id="simulador-familia">
+        <h4 style="margin:0 0 12px;font-size:1.1rem">Simulador do orçamento familiar</h4>
+        <div class="simulador-grid">
+          <label>Fase da vida
+            <select id="fase-familia">
+              <option value="jovem">Jovem</option>
+              <option value="casal">Casal</option>
+              <option value="filhos-pequenos" selected>Filhos pequenos</option>
+              <option value="adolescentes">Adolescentes</option>
+              <option value="aposentado">Aposentado</option>
+            </select>
+          </label>
+          <label>Moeda
+            <select id="moeda-familia">
+              <option value="BRL" selected>Real — R$</option>
+              <option value="USD">Dólar — US$</option>
+              <option value="EUR">Euro — €</option>
+              <option value="GBP">Libra — £</option>
+              <option value="JPY">Iene — ¥</option>
+            </select>
+          </label>
+          <label>Renda mensal
+            <input id="renda-familia" type="number" min="0" step="100" value="8000">
+          </label>
+          <label>Gastos mensais
+            <input id="gastos-familia" type="number" min="0" step="100" value="6200">
+          </label>
+        </div>
+        <div class="resultado-grid">
+          <div class="chart-wrap" role="img" aria-label="Gráfico da renda e dos gastos familiares">
+            <canvas id="grafico-familia"></canvas>
+          </div>
+          <div>
+            <p class="aviso-saldo" id="aviso-saldo">Resultado calculado</p>
+            <div class="totais">
+              <div><span>Renda</span><strong id="total-renda">R$ 8.000,00</strong></div>
+              <div><span>Gastos</span><strong id="total-gastos">R$ 6.200,00</strong></div>
+              <div><span>Saldo</span><strong id="total-saldo">R$ 1.800,00</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
       <ol>
         <li>Abra uma planilha em branco no Excel ou Google Planilhas.</li>
         <li>Peça a base:
@@ -167,6 +223,114 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px;font-we
     </div>
   </section>
 </main>
+
+<script>
+(() => {
+  const fases = {
+    "jovem": { renda: 3500, gastos: 2700 },
+    "casal": { renda: 7000, gastos: 5000 },
+    "filhos-pequenos": { renda: 8000, gastos: 6200 },
+    "adolescentes": { renda: 9000, gastos: 7200 },
+    "aposentado": { renda: 5500, gastos: 4300 }
+  };
+  const moedas = {
+    BRL: { taxa: 1, local: "pt-BR", codigo: "BRL", simbolo: "R$" },
+    USD: { taxa: 0.20, local: "en-US", codigo: "USD", simbolo: "US$" },
+    EUR: { taxa: 0.18, local: "de-DE", codigo: "EUR", simbolo: "€" },
+    GBP: { taxa: 0.15, local: "en-GB", codigo: "GBP", simbolo: "£" },
+    JPY: { taxa: 30, local: "ja-JP", codigo: "JPY", simbolo: "¥" }
+  };
+
+  const fase = document.querySelector("#fase-familia");
+  const moeda = document.querySelector("#moeda-familia");
+  const renda = document.querySelector("#renda-familia");
+  const gastos = document.querySelector("#gastos-familia");
+  const aviso = document.querySelector("#aviso-saldo");
+  const totalRenda = document.querySelector("#total-renda");
+  const totalGastos = document.querySelector("#total-gastos");
+  const totalSaldo = document.querySelector("#total-saldo");
+  const canvas = document.querySelector("#grafico-familia");
+
+  function selecionarFase() {
+    const exemplo = fases[fase.value];
+    renda.value = exemplo.renda;
+    gastos.value = exemplo.gastos;
+    atualizarSimulador();
+  }
+
+  function formatarMoeda(valorEmReais) {
+    const configuracao = moedas[moeda.value];
+    const valorConvertido = valorEmReais * configuracao.taxa;
+    return new Intl.NumberFormat(configuracao.local, {
+      style: "currency",
+      currency: configuracao.codigo,
+      maximumFractionDigits: configuracao.codigo === "JPY" ? 0 : 2
+    }).format(valorConvertido);
+  }
+
+  function desenharGrafico(rendaValor, gastosValor) {
+    const ctx = canvas.getContext("2d");
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.max(1, Math.round(rect.width * dpr));
+    canvas.height = Math.max(1, Math.round(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, rect.width, rect.height);
+
+    const largura = rect.width - 32;
+    const altura = rect.height - 48;
+    const baseY = 20 + altura;
+    const maior = Math.max(rendaValor, gastosValor, 1);
+    const barras = [
+      { nome: "Renda", valor: rendaValor, cor: "#2E8B57" },
+      { nome: "Gastos", valor: gastosValor, cor: "#C43D31" }
+    ];
+    const larguraBarra = Math.min(110, largura * 0.28);
+    const espacamento = largura / 3;
+
+    ctx.font = "bold 13px Arial";
+    ctx.textAlign = "center";
+    barras.forEach((barra, index) => {
+      const barraAltura = (barra.valor / maior) * altura;
+      const x = espacamento * (index + 1) - larguraBarra / 2;
+      const y = baseY - barraAltura;
+      ctx.fillStyle = barra.cor;
+      ctx.fillRect(x, y, larguraBarra, barraAltura);
+      ctx.fillStyle = "#0B2A5B";
+      ctx.fillText(formatarMoeda(barra.valor), x + larguraBarra / 2, Math.max(14, y - 8));
+      ctx.fillText(barra.nome, x + larguraBarra / 2, baseY + 20);
+    });
+  }
+
+  function atualizarSimulador() {
+    const rendaValor = Math.max(0, Number(renda.value) || 0);
+    const gastosValor = Math.max(0, Number(gastos.value) || 0);
+    const saldo = rendaValor - gastosValor;
+
+    totalRenda.textContent = formatarMoeda(rendaValor);
+    totalGastos.textContent = formatarMoeda(gastosValor);
+    totalSaldo.textContent = formatarMoeda(Math.abs(saldo));
+    aviso.className = "aviso-saldo";
+    if (saldo > 0) {
+      aviso.classList.add("sobra");
+      aviso.textContent = `✅ Sobra de ${formatarMoeda(saldo)} por mês`;
+    } else if (saldo < 0) {
+      aviso.classList.add("falta");
+      aviso.textContent = `⚠️ Falta de ${formatarMoeda(Math.abs(saldo))} por mês`;
+    } else {
+      aviso.textContent = "⚖️ As receitas e os gastos estão iguais";
+    }
+    desenharGrafico(rendaValor, gastosValor);
+  }
+
+  fase.addEventListener("change", selecionarFase);
+  moeda.addEventListener("change", atualizarSimulador);
+  renda.addEventListener("input", atualizarSimulador);
+  gastos.addEventListener("input", atualizarSimulador);
+  window.addEventListener("resize", atualizarSimulador);
+  selecionarFase();
+})();
+</script>
 
 <footer>Jackson Júnior Cunha de Souza • Ibiraçu - ES • WhatsApp: (27) 97400-8130</footer>
 
