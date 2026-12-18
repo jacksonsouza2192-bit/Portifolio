@@ -131,14 +131,14 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px;font-we
       <article class="card">
         <h3>JACK TECNOLOGIA</h3>
         <p class="slogan">"Tecnologia sem complicação!"</p>
-        <p>Atendimento e soluções práticas para celulares, aplicativos e dia a dia digital em Ibiraçu - ES, com contato direto via WhatsApp <strong>27974008130</strong>.</p>
+        <p>Atendimento e soluções práticas para celulares, aplicativos e dia a dia digital em <strong>Ibiraçu e Aricanga - ES</strong>. De segunda a sábado, das <strong>8h às 19h</strong>, com agendamento pelo WhatsApp <strong>(27) 97400-8130</strong>.</p>
         <ol class="services">
           <li><strong>Configuração e Otimização de Android (R$ 20,00):</strong> limpeza de memória, atualizações e mais velocidade.</li>
           <li><strong>Suporte a Aplicativos e Redes Sociais (R$ 25,00):</strong> instalação, recuperação de contas e configurações.</li>
           <li><strong>Consultoria Básica de Tecnologia (R$ 30,00):</strong> dúvidas gerais, segurança digital e ajuda no dia a dia.</li>
         </ol>
         <div class="actions">
-          <a class="btn sm" href="https://wa.me/5527974008130" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          <a class="btn sm" href="https://wa.me/5527974008130?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20atendimento%20da%20JACK%20TECNOLOGIA." target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a>
           <a class="btn sm alt" href="dashboard.html">Painel de trabalhos</a>
         </div>
       </article>
@@ -275,6 +275,9 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px;font-we
     if (/pagamento|pagar|pix|cart[aã]o/.test(text)) {
       return "Os valores informados no portfólio são por serviço. Para confirmar formas de pagamento e o valor final do atendimento, fale diretamente com o Jackson pelo WhatsApp.";
     }
+    if (/hor[aá]rio|aberto|funciona|que horas/.test(text)) {
+      return "A JACK TECNOLOGIA atende de segunda a sábado, das 8h às 19h, em Ibiraçu e Aricanga - ES. Para agendar, use o botão do WhatsApp.";
+    }
     if (/senha|c[oó]digo de verifica[cç][aã]o|conta.*(invadida|hackeada)|hacke/.test(text)) {
       return "O Jackson pode orientar sobre recuperação e segurança de contas. Nunca envie senhas ou códigos de verificação pelo chat; explique o problema pelo WhatsApp sem compartilhar esses dados.";
     }
@@ -296,8 +299,8 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px;font-we
     if (/projeto|mundo do jack|portal|rádio|radio|tv|youtube/.test(text)) {
       return "O portfólio também apresenta o Mundo do Jack, um portal com rádios, canais de TV ao vivo, YouTube, signos e cidades. Você pode conhecer os links na seção Projetos em Destaque.";
     }
-    if (/local|onde|ibira[cç]u|atendimento/.test(text)) {
-      return "A JACK TECNOLOGIA atende em Ibiraçu - ES. Para confirmar disponibilidade e combinar os detalhes do atendimento, chame o Jackson pelo WhatsApp (27) 97400-8130.";
+    if (/local|onde|ibira[cç]u|aricanga|atendimento/.test(text)) {
+      return "A JACK TECNOLOGIA atende em Ibiraçu e Aricanga - ES, de segunda a sábado, das 8h às 19h. Para confirmar disponibilidade, chame o Jackson pelo WhatsApp (27) 97400-8130.";
     }
     if (/whatsapp|contato|falar|jackson/.test(text)) {
       return "Você pode falar diretamente com o Jackson pelo WhatsApp: (27) 97400-8130. Use o botão “Continuar pelo WhatsApp” aqui no assistente.";
