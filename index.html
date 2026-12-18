@@ -38,6 +38,13 @@ section{margin-bottom:40px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:10px}
 .about{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
 .about p{margin:0}
+.feedback-card{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:25px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#10264a,#0f2344)}
+.feedback-card h3{margin:3px 0 8px;color:#fff;font-size:1.35rem;font-weight:450}
+.feedback-card p{max-width:620px;margin:0 0 10px}
+.feedback-kicker{color:var(--gold);font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.feedback-empty{color:var(--muted);font-size:.88rem}
+.feedback-card .btn{flex:0 0 auto}
+@media(max-width:620px){.feedback-card{align-items:flex-start;flex-direction:column}.feedback-card .btn{width:100%;text-align:center}}
 code{background:#0a1a33;padding:2px 7px;border-radius:5px;font-size:.9em;color:var(--sky)}
 .planilha-card{max-width:720px;margin:24px auto;padding:22px;border-radius:16px;
   background:#EAF4FD;border:2px solid #C9A227;font-family:Arial,sans-serif;color:#0B2A5B;
@@ -138,6 +145,19 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px;font-we
     </div>
   </section>
 
+  <section id="depoimentos">
+    <h2>Opiniões e depoimentos</h2>
+    <article class="feedback-card">
+      <div>
+        <p class="feedback-kicker">Estamos começando</p>
+        <h3>Sua opinião ajuda a melhorar</h3>
+        <p>Já usou um serviço da JACK TECNOLOGIA? Envie um elogio, crítica construtiva ou sugestão. Sua participação é opcional.</p>
+        <p class="feedback-empty">Ainda não há depoimentos publicados. Por enquanto, o envio é feito pelo WhatsApp; só compartilharemos sua opinião publicamente com sua autorização.</p>
+      </div>
+      <a class="btn" href="https://wa.me/5527974008130?text=Ol%C3%A1%2C%20quero%20compartilhar%20uma%20opini%C3%A3o%20sobre%20a%20JACK%20TECNOLOGIA.%0AMinha%20opini%C3%A3o%3A%20%0AAutorizo%20a%20publica%C3%A7%C3%A3o%20com%20meu%20primeiro%20nome%3F%20(Sim%2FN%C3%A3o)" target="_blank" rel="noopener noreferrer">Enviar minha opinião</a>
+    </article>
+  </section>
+
   <section aria-label="Planilha da Família com IA">
     <article class="planilha-card">
       <h3>📊 Planilha da Família com IA</h3>
@@ -191,9 +211,10 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px;font-we
   <div class="chat-shortcuts" id="chat-shortcuts">
     <button type="button" data-message="Quais serviços vocês oferecem?">Serviços</button>
     <button type="button" data-message="Quais são os valores?">Valores</button>
+    <button type="button" data-message="Quero deixar uma opinião ou depoimento">Deixar opinião</button>
     <button type="button" data-message="Quero falar com o Jackson">Falar com o Jackson</button>
   </div>
-  <a class="chat-contact" href="https://wa.me/5527974008130?text=Ol%C3%A1%2C%20vim%20pelo%20portf%C3%B3lio%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener noreferrer">Continuar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+  <a class="chat-contact" id="chat-contact" href="https://wa.me/5527974008130?text=Ol%C3%A1%2C%20vim%20pelo%20portf%C3%B3lio%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener noreferrer"><span id="chat-contact-label">Continuar pelo WhatsApp</span><span aria-hidden="true">↗</span></a>
   <form class="chat-form" id="chat-form">
     <label for="chat-input" class="sr-only">Escreva sua mensagem</label>
     <input id="chat-input" name="message" type="text" placeholder="Escreva sua mensagem..." autocomplete="off" maxlength="500" required>
@@ -211,6 +232,10 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px;font-we
   const input = document.querySelector("#chat-input");
   const messages = document.querySelector("#chat-messages");
   const shortcuts = document.querySelector("#chat-shortcuts");
+  const contact = document.querySelector("#chat-contact");
+  const contactLabel = document.querySelector("#chat-contact-label");
+  const defaultContact = "https://wa.me/5527974008130?text=Ol%C3%A1%2C%20vim%20pelo%20portf%C3%B3lio%20e%20gostaria%20de%20saber%20mais.";
+  const feedbackPattern = /depoimento|avalia|opini[aã]o|elogio|cr[ií]tica|feedback|sugest[aã]o/;
 
   function setOpen(open) {
     panel.classList.toggle("is-open", open);
@@ -241,6 +266,18 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px;font-we
 
   function getAnswer(message) {
     const text = message.toLocaleLowerCase("pt-BR");
+    if (feedbackPattern.test(text)) {
+      return "Pode compartilhar um elogio, crítica construtiva ou sugestão. Seu comentário não será publicado automaticamente: envie pelo WhatsApp e diga se autoriza a publicação. Só exibiremos com sua permissão.";
+    }
+    if (/quanto tempo|demora|prazo|quando fica/.test(text)) {
+      return "O prazo depende do serviço e da situação do aparelho ou aplicativo. Explique o que precisa pelo WhatsApp para o Jackson confirmar a disponibilidade e combinar o prazo.";
+    }
+    if (/pagamento|pagar|pix|cart[aã]o/.test(text)) {
+      return "Os valores informados no portfólio são por serviço. Para confirmar formas de pagamento e o valor final do atendimento, fale diretamente com o Jackson pelo WhatsApp.";
+    }
+    if (/senha|c[oó]digo de verifica[cç][aã]o|conta.*(invadida|hackeada)|hacke/.test(text)) {
+      return "O Jackson pode orientar sobre recuperação e segurança de contas. Nunca envie senhas ou códigos de verificação pelo chat; explique o problema pelo WhatsApp sem compartilhar esses dados.";
+    }
     if (/valor|pre[cç]o|custa|or[cç]amento/.test(text)) {
       return "Os valores atuais são: otimização de Android por R$ 20, suporte a aplicativos e redes sociais por R$ 25, e consultoria básica de tecnologia por R$ 30. Para confirmar o serviço ideal, fale diretamente com o Jackson pelo WhatsApp.";
     }
@@ -276,6 +313,14 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px;font-we
     if (!message) return;
     addMessage(message, "user");
     shortcuts.hidden = true;
+    if (feedbackPattern.test(message.toLocaleLowerCase("pt-BR"))) {
+      const draft = `Olá, quero compartilhar uma opinião sobre a JACK TECNOLOGIA.\nMinha opinião: ${message}\nAutorizo a publicação com meu primeiro nome? (Sim/Não)`;
+      contact.href = `https://wa.me/5527974008130?text=${encodeURIComponent(draft)}`;
+      contactLabel.textContent = "Enviar opinião pelo WhatsApp";
+    } else {
+      contact.href = defaultContact;
+      contactLabel.textContent = "Continuar pelo WhatsApp";
+    }
     window.setTimeout(() => addMessage(getAnswer(message), "assistant"), 250);
   }
 
